@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Check In/Out</title>
+</head>
+<body>
+
+<h2>Chấm công cá nhân</h2>
+
+<button onclick="checkIn()">Check In</button>
+<button onclick="checkOut()">Check Out</button>
+
+<p id="status"></p>
+
+<script>
+const today = new Date().toISOString().split('T')[0];
+
+function checkIn(){
+    localStorage.setItem(today+"_in", new Date().toLocaleTimeString());
+    alert("Check In thành công");
+}
+
+function checkOut(){
+    localStorage.setItem(today+"_out", new Date().toLocaleTimeString());
+    alert("Check Out thành công");
+}
+
+function checkReminder(){
+    const now = new Date();
+    const hh = now.getHours();
+    const mm = now.getMinutes();
+
+    if(hh===7 && mm===20 && !localStorage.getItem(today+"_in")){
+        alert("Bạn chưa Check In!");
+    }
+
+    if(hh===16 && mm===10 && !localStorage.getItem(today+"_out")){
+        alert("Bạn chưa Check Out!");
+    }
+}
+
+setInterval(checkReminder,60000);
+</script>
+
+</body>
+</html>
